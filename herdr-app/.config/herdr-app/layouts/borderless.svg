@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450">
+<rect width="720" height="450" fill="#181825"/>
+<rect x="170" y="40" width="550" height="410" fill="#11111b"/>
+<rect x="178" y="48" width="534" height="394" rx="10" fill="#1e1e2e" stroke="#b4befe"/>
+<rect x="180" y="7" width="76" height="26" rx="6" fill="#181825" stroke="#b4befe"/>
+<rect x="16" y="74" width="138" height="28" rx="7" fill="none" stroke="#b4befe"/>
+<rect x="34" y="108" width="120" height="26" rx="7" fill="none" stroke="#b4befe"/>
+<g font-family="sans-serif" fill="#cdd6f4">
+<text x="22" y="28" font-size="15">Herdr</text>
+<text x="16" y="62" font-size="11" fill="#9399b2">Spaces</text>
+<text x="23" y="93" font-size="12">⌄ Workspace</text>
+<text x="42" y="126" font-size="12">Agent</text>
+<text x="56" y="153" font-size="11" fill="#9399b2">Child agent</text>
+<text x="23" y="190" font-size="12">› Project</text>
+<text x="192" y="25" font-size="12">Terminal</text>
+<text x="192" y="68" font-size="11" fill="#9399b2">Terminal  ~/workspace</text>
+<text x="192" y="108" font-family="monospace" font-size="13" fill="#a6e3a1">~ ❯</text>
+</g></svg>

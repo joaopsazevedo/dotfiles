@@ -1,0 +1,6 @@
+# Deploy only application configuration, not package documentation or research.
+^/(?!\.config(?:/|$)).*
+
+# Herdr generates these beside each mod's source files.
+gpui-kit\.d\.ts
+jsconfig\.json

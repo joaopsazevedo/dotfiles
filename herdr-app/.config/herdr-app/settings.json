@@ -1,0 +1,12 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": false
+  },
+  "minimum_contrast": 1,
+  "appearance": "dark",
+  "theme": "catppuccin",
+  "font_size": 16,
+  "font": "Google Sans Code NF",
+  "copy_on_select": true
+}
