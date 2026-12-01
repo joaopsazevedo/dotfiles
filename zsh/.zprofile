@@ -14,6 +14,10 @@ if [ -d "$HOME/.local/bin" ] ; then
     path=("$HOME/.local/bin" $path)
 fi
 
+if command -v nvim >/dev/null 2>&1; then
+    export EDITOR=nvim
+fi
+
 if [ -n "$TMUX" ]; then
     [ -f "$TMUX_ENV" ] && source "$TMUX_ENV"
 fi
