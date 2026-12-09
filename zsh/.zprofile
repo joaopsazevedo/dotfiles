@@ -22,7 +22,15 @@ if [ -n "$TMUX" ]; then
     [ -f "$TMUX_ENV" ] && source "$TMUX_ENV"
 fi
 
-if [[ -n "$HC_TERMINAL_ID" && "$TERM_PROGRAM" != herdr ]]; then
+if [[ -n "$REX_BLOCK" ]]; then
+    rex_session_id=$(rex --autostart=false --timeout 2s api call -s "$REX_BLOCK" session.view 2>/dev/null |
+        python3 -c 'import json, sys; print(json.load(sys.stdin).get("session_id") or "")' 2>/dev/null) || rex_session_id=
+    if [[ "$rex_session_id" == session:* && "$rex_session_id" != */* ]]; then
+        rex_session_env="${XDG_CONFIG_HOME:-$HOME/.config}/rex_sessions_env/$rex_session_id"
+        [[ -f "$rex_session_env" ]] && source "$rex_session_env"
+    fi
+    unset rex_session_id rex_session_env
+elif [[ -n "$HC_TERMINAL_ID" && "$TERM_PROGRAM" != herdr ]]; then
     unset HERDR_WORKSPACE_ENV
     herdr_space_id=$(hc --json get "$HC_TERMINAL_ID" 2>/dev/null |
         python3 -c 'import json, sys; print(json.load(sys.stdin).get("labels", {}).get("herdr.space", ""))' 2>/dev/null) || herdr_space_id=
