@@ -8,5 +8,11 @@
   "theme": "catppuccin",
   "font_size": 16,
   "font": "Google Sans Code NF",
-  "copy_on_select": true
+  "copy_on_select": true,
+  "layouts": {
+    "main": {
+      "pane_gaps": "4",
+      "space_marks": "letter"
+    }
+  }
 }
