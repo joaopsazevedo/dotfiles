@@ -49,7 +49,13 @@ activate_nvm() {
 
 export ZSH="$HOME/.oh-my-zsh"
 
-source ~/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
+rex_theme_loader="${XDG_DATA_HOME:-$HOME/.local/share}/rex-themes/zsh/init.zsh"
+if [[ -r $rex_theme_loader ]]; then
+    source "$rex_theme_loader"
+elif [[ -r ~/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh ]]; then
+    source ~/.zsh/catppuccin_mocha-zsh-syntax-highlighting.zsh
+fi
+unset rex_theme_loader
 
 ZVM_INIT_MODE=sourcing
 plugins=(zsh-syntax-highlighting zsh-vi-mode fzf)
