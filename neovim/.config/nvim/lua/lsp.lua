@@ -1,5 +1,4 @@
 require("lsp.servers").setup()
-require("lsp.python").setup()
 require("lsp.diagnostics").setup()
 require("lsp.keymaps").setup()
 require("lsp.completion").setup()

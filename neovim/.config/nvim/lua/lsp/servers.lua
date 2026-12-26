@@ -4,10 +4,20 @@ function M.setup()
     require("mason").setup({
         PATH = "append",
     })
+
+    local ensure_installed = { "lua_ls", "ruff", "ty" }
+    local exclude = { "basedpyright" }
+
+    -- Mason would otherwise enable servers installed in an earlier shell session.
+    local function when_active(server, active)
+        table.insert(active and ensure_installed or exclude, server)
+    end
+    when_active("rust_analyzer", vim.env.RUST_ENV_ACTIVATED == "1")
+    when_active("ts_ls", vim.env.NVM_BIN ~= nil)
+
     require("mason-lspconfig").setup({
-        ensure_installed = {
-            "lua_ls",
-        },
+        ensure_installed = ensure_installed,
+        automatic_enable = { exclude = exclude },
     })
 
     vim.lsp.config("ada_ls", {
@@ -36,8 +46,6 @@ function M.setup()
         end,
     })
     vim.lsp.enable("ada_ls")
-
-    vim.lsp.enable("rust_analyzer")
 end
 
 return M

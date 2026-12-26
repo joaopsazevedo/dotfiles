@@ -19,7 +19,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
         if vim.bo[bufnr].filetype == "python" then
             local ruff_filter = function(client)
-                return client.name == "ruff" or client.name == "ruff_lsp"
+                return client.name == "ruff"
             end
 
             if not has_lsp_formatter(bufnr, ruff_filter) then
