@@ -20,13 +20,30 @@ function M.setup()
         automatic_enable = { exclude = exclude },
     })
 
+    local ada_root_markers = {
+        function(name)
+            return name == ".als.json"
+        end,
+        function(name)
+            return name == "alire.toml" or name:match("%.gpr$") ~= nil
+        end,
+        function(name)
+            return name == "gnat"
+        end,
+        function(name)
+            return vim.list_contains({ "Makefile", ".git" }, name) or name:match("%.adc$") ~= nil
+        end,
+    }
+
     vim.lsp.config("ada_ls", {
         root_dir = function(bufnr, on_dir)
-            on_dir(vim.fs.root(bufnr, function(name)
-                return vim.list_contains({ ".als.json", "alire.toml", "gnat", "Makefile", ".git" }, name)
-                    or name:match("%.gpr$") ~= nil
-                    or name:match("%.adc$") ~= nil
-            end))
+            for _, matcher in ipairs(ada_root_markers) do
+                local root = vim.fs.root(bufnr, matcher)
+                if root then
+                    on_dir(root)
+                    return
+                end
+            end
         end,
         cmd = function(dispatchers, config)
             -- ALS loads .als.json from its process working directory.
@@ -41,7 +58,9 @@ function M.setup()
 
             local projects = vim.fn.globpath(root .. "/gnat", "*.gpr", false, true)
             if #projects == 1 then
-                params.initializationOptions = { ada = { projectFile = projects[1] } }
+                params.initializationOptions = vim.tbl_deep_extend("keep", params.initializationOptions or {}, {
+                    ada = { projectFile = projects[1] },
+                })
             end
         end,
     })
