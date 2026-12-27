@@ -1,3 +1,17 @@
+# Tool binaries managed by mise
+# Shims make tools available before the first prompt and in nested shells.
+typeset -U path PATH
+[ -d "$HOME/.local/bin" ] && path=("$HOME/.local/bin" $path)
+if command -v mise >/dev/null 2>&1; then
+    mise_shims="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims"
+    if [ -d "$mise_shims" ]; then
+        path=("$mise_shims" $path)
+        [ -d "$HOME/.local/bin" ] && path=("$HOME/.local/bin" $path)
+    fi
+    unset mise_shims
+    eval "$(mise activate zsh)"
+fi
+
 [ -f "$HOME/.aliases" ] && source "$HOME/.aliases"
 
 # Programming Languages (lazy loading)
